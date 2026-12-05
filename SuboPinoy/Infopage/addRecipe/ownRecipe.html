@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subo Pinoy - Add Your Own Recipe</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Modak&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="ownRecipe.css" />
+</head>
+<body>
+
+  <!-- Top Header Banner -->
+  <header class="header-banner">
+    <div class="banner-crop">
+      <img
+        src="https://res.cloudinary.com/jerrick/image/upload/d_642250b563292b35f27461a7.png,f_jpg,fl_progressive,q_auto,w_1024/64805aa4ab39d1001d4bb832.jpg"
+        alt="Filipino dishes"
+        class="banner-img"
+      />
+    </div>
+    <div class="banner-overlay-text">
+      <p class="welcome-text">Welcome to</p>
+      <h1 class="brand-title">
+        <span class="subo">SUBO</span> <span class="pinoy">PINOY</span>
+      </h1>
+    </div>
+  </header>
+
+  <!-- Main Form Container -->
+  <main class="page-wrapper">
+    <section class="form-card">
+      <div class="form-header">
+        <a href="../info_page.html" class="back-btn" title="Back">&#8592;</a>
+        <div>
+          <h2>Share Your Pinoy Recipe</h2>
+          <p class="subtitle">Add your family version or favorite Filipino dish to Subo Pinoy.</p>
+        </div>
+      </div>
+
+      <form id="newRecipeForm" class="recipe-form">
+        <div class="form-grid">
+          <!-- Left Column -->
+          <div class="form-column">
+            <label for="dishName">Dish Name</label>
+            <input type="text" id="dishName" placeholder="e.g. Chicken Adobo sa Gata" required />
+
+            <div class="two-col">
+              <div>
+                <label for="difficulty">Difficulty</label>
+                <select id="difficulty" required>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="cookTime">Cooking Time</label>
+                <input type="text" id="cookTime" placeholder="e.g. 45 mins" required />
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div>
+                <label for="category">Category</label>
+                <select id="category" required>
+                  <option value="chicken">Chicken</option>
+                  <option value="pork">Pork</option>
+                  <option value="beef">Beef</option>
+                  <option value="soup">Soup</option>
+                  <option value="appetizer">Appetizer / Dessert</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="authorName">Your Name (Optional)</label>
+                <input type="text" id="authorName" placeholder="e.g. Kusinero Juan" />
+              </div>
+            </div>
+
+            <label for="imageUrl">Photo Image URL</label>
+            <input
+              type="url"
+              id="imageUrl"
+              placeholder="Paste a link to your dish photo..."
+              required
+            />
+          </div>
+
+          <!-- Right Column -->
+          <div class="form-column">
+            <label for="ingredients">Ingredients (one per line)</label>
+            <textarea
+              id="ingredients"
+              rows="5"
+              placeholder="1 kg chicken thighs&#10;1/2 cup soy sauce&#10;1/3 cup white vinegar&#10;6 cloves garlic, crushed"
+              required
+            ></textarea>
+
+            <label for="instructions">Cooking Steps (one step per line)</label>
+            <textarea
+              id="instructions"
+              rows="6"
+              placeholder="1. Marinate the chicken in soy sauce and garlic for 30 minutes.&#10;2. Sear the chicken in a pot until lightly browned.&#10;3. Add vinegar and bay leaves, then simmer until tender."
+              required
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a href="../info_page.html" class="cancel-btn">Cancel</a>
+          <button type="submit" class="submit-btn">Publish Recipe</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="ownRecipe.js"></script>
+</body>
+</html>
