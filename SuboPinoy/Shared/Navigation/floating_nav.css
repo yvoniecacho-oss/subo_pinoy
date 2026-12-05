@@ -1,0 +1,102 @@
+.subo-float-nav {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  background-color: rgba(34, 29, 26, 0.92);
+  backdrop-filter: blur(8px);
+  border: 2px solid #e5c64b;
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  opacity: 0.45;
+  transition: opacity 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+/* Restores 100% opacity on hover or when expanded */
+.subo-float-nav:hover,
+.subo-float-nav.expanded {
+  opacity: 1;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+/* Main circle toggle button */
+.subo-float-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background-color: #e02828;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background-color 0.2s ease;
+}
+
+.subo-float-toggle:hover {
+  background-color: #c21d1d;
+  transform: scale(1.05);
+}
+
+.subo-float-nav.expanded .subo-float-toggle {
+  transform: rotate(90deg);
+}
+
+/* Sliding container holding the page buttons */
+.subo-float-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding-left: 0;
+  pointer-events: none;
+  transition: max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.22s ease,
+              padding-left 0.25s ease;
+}
+
+.subo-float-nav.expanded .subo-float-menu {
+  max-width: 220px;
+  opacity: 1;
+  padding-left: 10px;
+  padding-right: 4px;
+  pointer-events: auto;
+}
+
+/* Individual circular page links */
+.subo-float-item {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #f3f3f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  border: 1.5px solid transparent;
+  transition: background-color 0.18s ease, transform 0.18s ease, color 0.18s ease;
+}
+
+.subo-float-item:hover {
+  background-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+/* Highlighted state for the active page */
+.subo-float-item.active {
+  background-color: #e02828;
+  color: #ffffff;
+  border-color: #e5c64b;
+  box-shadow: 0 0 12px rgba(224, 40, 40, 0.75);
+  cursor: default;
+}

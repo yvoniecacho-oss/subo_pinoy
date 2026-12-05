@@ -1,77 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Subo Pinoy - Profile</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Modak&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="profile_page.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Modak&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Floating Bottom-Left Navigation Pill -->
+  <link rel="stylesheet" href="../Shared/Navigation/floating_nav.css" />
+  <link rel="stylesheet" href="profile_page.css" />
 </head>
 <body>
 
-  <div class="app-screen">
-    <main class="profile-container">
-      
-      <!-- HERO PROFILE CARD WITH OVERLAPPING AVATAR -->
-      <section class="profile-card-hero">
-        <div class="avatar-ring-wrapper">
-          <img src="images/subopfp.jpg" alt="User Avatar" class="avatar-circle" id="profile-avatar">
+  <!-- Lightly blurred food background layer (10% edge visibility) -->
+  <div class="bg-food-layer" aria-hidden="true"></div>
+  <div class="bg-edge-frost" aria-hidden="true"></div>
+
+  <!-- Main 78% Liquid Glass Content Container -->
+  <main class="profile-glass-shell">
+
+    <!-- Top Utility Controls (Clean Back Button Only) -->
+    <header class="profile-topbar">
+      <a href="../Homepage/home_page.html" class="circle-icon-btn" title="Back to Home" aria-label="Back to Home">←</a>
+      <span class="topbar-label">Profile</span>
+      <div style="width: 44px;"></div> <!-- Spacer balancing header -->
+    </header>
+
+    <!-- LOGGED-OUT VIEW: Simple Sign In / Create Account Gate -->
+    <section class="auth-panel hidden" id="auth-view">
+      <div class="auth-card">
+        <div class="auth-switch-pills">
+          <button type="button" class="pill-tab active" id="tab-login-mode">Sign In</button>
+          <button type="button" class="pill-tab" id="tab-register-mode">Create Account</button>
         </div>
-        <div class="hero-content">
-          <h1 class="username-title" id="profile-username">YoMaMa_15</h1>
-          <div class="role-badge">Filipino Food Explorer</div>
-          <div class="stat-pills-row">
-            <span class="stat-pill">Favorites ❤</span>
-            <span class="stat-pill">Tried ✔</span>
+
+        <h1 class="auth-title" id="auth-heading">Welcome Back, Kusinero!</h1>
+        <p class="auth-subtitle" id="auth-subtext">Sign in to manage your favorite Pinoy recipes, creations, and reviews.</p>
+
+        <form id="auth-form" class="auth-form">
+          <div class="form-group hidden" id="register-name-group">
+            <label for="auth-fullname">Display Name</label>
+            <input type="text" id="auth-fullname" placeholder="e.g. Kusinerong Juan" />
+          </div>
+
+          <div class="form-group">
+            <label for="auth-email">Email Address</label>
+            <input type="email" id="auth-email" placeholder="juan.dela.cruz@wvsu.edu.ph" required />
+          </div>
+
+          <div class="form-group">
+            <label for="auth-password">Password</label>
+            <input type="password" id="auth-password" placeholder="Enter your password" required />
+          </div>
+
+          <button type="submit" class="primary-red-btn" id="auth-submit-btn">Sign In</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- LOGGED-IN VIEW: Full Profile Dashboard -->
+    <section id="dashboard-view">
+
+      <!-- Central Identity Hero -->
+      <section class="identity-hero">
+        <div class="avatar-frame">
+          <img
+            src=""
+            alt="User Silhouette Avatar"
+            class="avatar-img"
+            id="display-avatar"
+          />
+        </div>
+
+        <h1 class="user-display-name" id="display-name">Kusinerong Juan</h1>
+        <p class="user-email" id="display-email">juan.dela.cruz@wvsu.edu.ph</p>
+        <span class="role-pill" id="display-role">Culinary Explorer</span>
+
+        <!-- 3-Metric Capsule Bar -->
+        <div class="stats-capsule">
+          <div class="stat-block">
+            <span class="stat-number red-num" id="stat-favorites">0</span>
+            <span class="stat-caption">Saved Recipes</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-block">
+            <span class="stat-number gold-num" id="stat-rating">4.8 ★</span>
+            <span class="stat-caption">Avg Rating</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-block">
+            <span class="stat-number red-num" id="stat-creations">0</span>
+            <span class="stat-caption">My Creations</span>
           </div>
         </div>
       </section>
 
-      <!-- MAIN MENU: Search-Style Elevated Action Rows -->
-      <section class="action-rows-stack" id="view-menu">
-        <button type="button" class="action-row-card" data-target="view-settings">
-          <div class="icon-circle">⚙</div>
-          <span class="row-label">ACCOUNT SETTINGS</span>
-          <span class="arrow-badge">→</span>
-        </button>
+      <!-- Pill Navigation Tabs -->
+      <nav class="profile-tabs" aria-label="Profile sections">
+        <button type="button" class="pill-tab active" data-tab="favorites">Favorites</button>
+        <button type="button" class="pill-tab" data-tab="creations">Creations</button>
+        <button type="button" class="pill-tab" data-tab="reviews">Reviews</button>
+        <button type="button" class="pill-tab" data-tab="settings">Settings</button>
+      </nav>
 
-        <button type="button" class="action-row-card" data-target="view-favorites">
-          <div class="icon-circle">❤</div>
-          <span class="row-label">FAVORITES</span>
-          <span class="arrow-badge">→</span>
-        </button>
+      <!-- Dynamic Tab Content Area -->
+      <section class="tab-workspace" id="tab-content"></section>
 
-        <button type="button" class="action-row-card" data-target="view-edit">
-          <div class="icon-circle">✎</div>
-          <span class="row-label">EDIT ACCOUNT</span>
-          <span class="arrow-badge">→</span>
-        </button>
+    </section>
 
-        <button type="button" class="action-row-card" data-target="view-activity">
-          <div class="icon-circle">⏱</div>
-          <span class="row-label">ACTIVITY</span>
-          <span class="arrow-badge">→</span>
-        </button>
-      </section>
+  </main>
 
-      <!-- SUB-PANEL CONTAINER: Cocoa Brown Framed View -->
-      <section class="panel-container hidden" id="sub-panel">
-        <h2 class="panel-title" id="panel-heading">FAVORITES</h2>
-        <div class="panel-content-body" id="panel-body"></div>
-      </section>
-
-      <!-- BOTTOM NAVIGATION PILLS -->
-      <footer class="bottom-actions">
-        <button type="button" class="action-pill logout-btn" id="btn-logout">LOG-OUT</button>
-        <button type="button" class="action-pill back-btn" id="btn-back">BACK</button>
-      </footer>
-
-    </main>
-  </div>
-
-  <script src="profile_store.js"></script>
+  <!-- Shared Navigation + Shared User Store + Profile UI -->
+  <script src="../Shared/Navigation/floating_nav.js"></script>
+  <script src="../Shared/user_store.js"></script>
   <script src="profile_page.js"></script>
 </body>
 </html>

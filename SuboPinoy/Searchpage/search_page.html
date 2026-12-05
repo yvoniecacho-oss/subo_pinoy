@@ -1,46 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Subo Pinoy - Search</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Modak&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="search_page.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subo Pinoy - Search Recipes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Modak&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="search_page.css" />
+  <link rel="stylesheet" href="../Shared/Navigation/floating_nav.css" />
 </head>
 <body>
 
-  <div class="app-screen">
-    <header class="hero-banner">
-      <img src="images/Welcome to.svg" alt="Welcome to" class="banner-welcome">
-      <img src="images/SUBO PINOY.svg" alt="SUBO PINOY" class="banner-logo">
-    </header>
+  
+  <header class="header-banner">
+    <div class="banner-crop">
+      <img
+        src="https://panlasangpinoy.com/wp-content/uploads/2022/03/picnic-food-ideas.jpg"
+        alt="Filipino dishes"
+        class="banner-img"
+      />
+    </div>
+    <div class="banner-overlay-text">
+      <p class="welcome-text">Welcome to</p>
+      <h1 class="brand-title">
+        <span class="subo">SUBO</span> <span class="pinoy">PINOY</span>
+      </h1>
+    </div>
+  </header>
 
-    <main class="search-section">
-      <div class="search-bar-wrapper">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="search-input" placeholder="Search dishes..." autocomplete="off">
-        <button type="button" id="clear-btn" class="clear-btn" aria-label="Clear search">×</button>
-      </div>
+ 
+  <main class="page-wrapper">
+    
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search for a Pinoy recipe..."
+        autocomplete="off"
+      />
+      <button type="button" id="clear-btn" class="clear-btn" aria-label="Clear search">×</button>
+    </div>
 
-      <div class="filter-pills" id="filter-pills">
-        <button class="pill active" data-filter="All">All</button>
-        <button class="pill" data-filter="Chicken">Chicken</button>
-        <button class="pill" data-filter="Pork">Pork</button>
-        <button class="pill" data-filter="Seafood">Seafood</button>
-        <button class="pill" data-filter="Easy">Easy</button>
-      </div>
+   
+    <div class="filter-bar" id="filter-pills">
+      <button type="button" class="pill active" data-filter="all">All</button>
+      <button type="button" class="pill" data-filter="chicken">Chicken</button>
+      <button type="button" class="pill" data-filter="pork">Pork</button>
+      <button type="button" class="pill" data-filter="beef">Beef</button>
+      <button type="button" class="pill" data-filter="soup">Soup</button>
+      <button type="button" class="pill" data-filter="appetizer">Appetizer</button>
+    </div>
 
-      <div class="results-meta" id="results-meta" style="display: none;">
-        <span class="meta-badge" id="results-count">0 results</span>
-        <button type="button" class="meta-badge" id="sort-btn">Best Match ↓</button>
-      </div>
+   
+    <div class="results-meta">
+      <span id="results-count">0 recipes</span>
+      <button type="button" id="sort-btn" class="sort-btn">Best Match ↓</button>
+    </div>
 
-      <ul class="results-list" id="results-list"></ul>
-    </main>
-  </div>
+  
+    <section class="results-grid" id="results-list"></section>
+  </main>
 
+  <script src="search_widget.js"></script>
   <script src="search_page.js"></script>
+  <script src="../Shared/Navigation/floating_nav.js"></script>
 </body>
 </html>
