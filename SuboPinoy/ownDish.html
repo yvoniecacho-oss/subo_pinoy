@@ -61,8 +61,21 @@
               </div>
 
               <div>
-                <label for="cookTime">Cooking Time</label>
-                <input type="text" id="cookTime" placeholder="e.g. 45 mins" required />
+                <label for="cookTimeNumber">Cooking Time</label>
+                <div class="time-input-group">
+                  <input
+                    type="number"
+                    id="cookTimeNumber"
+                    min="1"
+                    step="0.5"
+                    placeholder="e.g. 45"
+                    required
+                  />
+                  <div class="unit-toggle" id="timeUnitToggle">
+                    <button type="button" class="unit-btn active" data-unit="mins">mins</button>
+                    <button type="button" class="unit-btn" data-unit="hrs">hrs</button>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -85,7 +98,7 @@
               </div>
             </div>
 
-            <!-- Dish Photo Tabs (Upload or Paste HTTP Link) -->
+            <!-- Dish Photo Tabs -->
             <label>Dish Photo (Optional)</label>
             <div class="image-picker-box">
               <div class="image-tabs">
@@ -104,12 +117,12 @@
               <div class="image-preview-wrap">
                 <img
                   id="dishImagePreview"
-                  src="dbploperz/logo.png"
+                  src="dbloperz/logo.png"
                   alt="Dish preview"
                   class="image-preview-thumb"
                 />
                 <div class="image-preview-info">
-                  <span id="imagePreviewLabel">Default photo: dbploperz/logo.png</span>
+                  <span id="imagePreviewLabel">Default photo: dbloperz/logo.png</span>
                   <button type="button" id="clearImageBtn" class="clear-img-btn">Reset to Default</button>
                 </div>
               </div>
@@ -118,26 +131,30 @@
 
           <!-- Right Column -->
           <div class="form-column">
-            <label for="ingredients">Ingredients (one per line)</label>
+            <div class="label-row">
+              <label for="ingredients">Ingredients (one per line)</label>
+              <button type="button" id="cleanIngredientsBtn" class="format-text-btn">Clean & Split Lines</button>
+            </div>
             <textarea
               id="ingredients"
               rows="5"
               placeholder="500 g pork belly, sliced into strips
 2 cups coconut milk (gata)
 1 cup coconut cream (kakang gata)
-5 pcs Thai chili (siling labuyo), chopped
-2 tbsp shrimp paste (bagoong alamang)"
+5 pcs Thai chili (siling labuyo), chopped"
               required
             ></textarea>
 
-            <label for="instructions">Cooking Steps (one step per line)</label>
+            <div class="label-row">
+              <label for="instructions">Cooking Steps (one step per line)</label>
+              <button type="button" id="cleanStepsBtn" class="format-text-btn">Clean & Split Lines</button>
+            </div>
             <textarea
               id="instructions"
               rows="6"
               placeholder="Sauté garlic, onion, and ginger in a pan until fragrant.
 Add pork strips and cook until lightly browned.
-Pour in coconut milk and shrimp paste, then simmer until pork is tender.
-Add coconut cream and chilies, simmering until the sauce thickens."
+Pour in coconut milk and shrimp paste, then simmer until pork is tender."
               required
             ></textarea>
           </div>

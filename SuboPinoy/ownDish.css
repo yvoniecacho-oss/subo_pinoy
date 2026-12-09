@@ -165,60 +165,78 @@ textarea {
   line-height: 1.5;
 }
 
-/* ================= ACTION BUTTONS ================= */
-.form-actions {
+/* ================= COOKING TIME NUMBER + MINS/HRS TOGGLE ================= */
+.time-input-group {
   display: flex;
-  justify-content: flex-end;
   align-items: center;
-  gap: 12px;
-  margin-top: 26px;
-  padding-top: 18px;
-  border-top: 1.5px solid #dfd7cf;
+  gap: 6px;
 }
 
-.cancel-btn {
-  padding: 11px 22px;
-  border-radius: 999px;
-  background-color: #e4ddd6;
-  color: #1a1a1a;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background-color 0.15s ease;
+.time-input-group input {
+  flex: 1;
+  min-width: 0;
 }
 
-.cancel-btn:hover {
-  background-color: #d6cdc4;
+.unit-toggle {
+  display: flex;
+  background-color: #e6dfd8;
+  border-radius: 12px;
+  padding: 3px;
+  flex-shrink: 0;
 }
 
-.submit-btn {
-  padding: 11px 26px;
+.unit-btn {
   border: none;
-  border-radius: 999px;
+  background: transparent;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #444;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.unit-btn.active {
   background-color: #e02828;
   color: #ffffff;
+}
+
+/* ================= TEXTAREA HEADER + AUTO-FORMAT BUTTON ================= */
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+.label-row label {
+  margin: 0;
+}
+
+.format-text-btn {
+  border: 1px solid #d4cbc3;
+  background-color: #ffffff;
+  color: #1a1a1a;
+  border-radius: 999px;
+  padding: 3px 10px;
   font-family: inherit;
-  font-size: 14px;
+  font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(224, 40, 40, 0.3);
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
 
-.submit-btn:hover {
-  background-color: #c21d1d;
-  transform: translateY(-1px);
+.format-text-btn:hover {
+  border-color: #e02828;
+  color: #e02828;
 }
 
-@media (max-width: 780px) {
-  .form-grid,
-  .two-col {
-    grid-template-columns: 1fr;
-  }
-}
 /* ================= IMAGE SOURCE TABS & PREVIEW ================= */
 .image-picker-box {
-  margin-top: 12px;
+  margin-top: 4px;
   background-color: #ffffff;
   border: 1.5px solid #d4cbc3;
   border-radius: 14px;
@@ -296,4 +314,56 @@ textarea {
   font-weight: 700;
   cursor: pointer;
   padding: 0;
+}
+
+/* ================= ACTION BUTTONS ================= */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1.5px solid #dfd7cf;
+}
+
+.cancel-btn {
+  padding: 11px 22px;
+  border-radius: 999px;
+  background-color: #e4ddd6;
+  color: #1a1a1a;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.cancel-btn:hover {
+  background-color: #d6cdc4;
+}
+
+.submit-btn {
+  padding: 11px 26px;
+  border: none;
+  border-radius: 999px;
+  background-color: #e02828;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(224, 40, 40, 0.3);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.submit-btn:hover {
+  background-color: #c21d1d;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 780px) {
+  .form-grid,
+  .two-col {
+    grid-template-columns: 1fr;
+  }
 }

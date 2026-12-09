@@ -61,8 +61,21 @@
               </div>
 
               <div>
-                <label for="cookTime">Cooking Time</label>
-                <input type="text" id="cookTime" placeholder="e.g. 45 mins" required />
+                <label for="cookTimeNumber">Cooking Time</label>
+                <div class="time-input-group">
+                  <input
+                    type="number"
+                    id="cookTimeNumber"
+                    min="1"
+                    step="0.5"
+                    placeholder="e.g. 45"
+                    required
+                  />
+                  <div class="unit-toggle" id="timeUnitToggle">
+                    <button type="button" class="unit-btn active" data-unit="mins">mins</button>
+                    <button type="button" class="unit-btn" data-unit="hrs">hrs</button>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -87,7 +100,10 @@
 
           <!-- Right Column -->
           <div class="form-column">
-            <label for="ingredients">Ingredients (one per line)</label>
+            <div class="label-row">
+              <label for="ingredients">Ingredients (one per line)</label>
+              <button type="button" id="cleanIngredientsBtn" class="format-text-btn">Clean & Split Lines</button>
+            </div>
             <textarea
               id="ingredients"
               rows="5"
@@ -98,7 +114,10 @@
               required
             ></textarea>
 
-            <label for="instructions">Cooking Steps (one step per line)</label>
+            <div class="label-row">
+              <label for="instructions">Cooking Steps (one step per line)</label>
+              <button type="button" id="cleanStepsBtn" class="format-text-btn">Clean & Split Lines</button>
+            </div>
             <textarea
               id="instructions"
               rows="6"

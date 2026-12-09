@@ -1,8 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const DEFAULT_DISH_IMAGE = 'dbploperz/logo.png';
+  const DEFAULT_DISH_IMAGE = 'dbloperz/logo.png';
 
   const form = document.getElementById('newDishForm');
   const categorySelect = document.getElementById('category');
+  const timeNumberInput = document.getElementById('cookTimeNumber');
+  const unitButtons = document.querySelectorAll('.unit-btn');
+  const ingredientsBox = document.getElementById('ingredients');
+  const stepsBox = document.getElementById('instructions');
+  const cleanIngredientsBtn = document.getElementById('cleanIngredientsBtn');
+  const cleanStepsBtn = document.getElementById('cleanStepsBtn');
+
   const fileInput = document.getElementById('dishImageFile');
   const urlInput = document.getElementById('dishImageUrl');
   const previewImg = document.getElementById('dishImagePreview');
@@ -18,8 +25,129 @@ document.addEventListener('DOMContentLoaded', () => {
   const savedDishes = JSON.parse(localStorage.getItem('suboCustomDishes')) || [];
   const dishToEdit = editDishId ? savedDishes.find((d) => d.id === editDishId) : null;
 
+  let selectedTimeUnit = 'mins';
   let activeImageTab = 'uploadPanel';
   let uploadedImageData = '';
+
+  // Toggle between "mins" and "hrs" buttons
+  unitButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedTimeUnit = btn.dataset.unit;
+      unitButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Format number + selected unit into clean text (e.g. "45 mins" or "1 hr")
+  function formatCookingTime(numValue, unit) {
+    const num = parseFloat(numValue);
+    if (isNaN(num) || num <= 0) return '30 mins';
+    if (unit === 'hrs') {
+      return num === 1 ? '1 hr' : `${num} hrs`;
+    }
+    return num === 1 ? '1 min' : `${num} mins`;
+  }
+
+  // Parse existing cooking time string back into number and unit when editing
+  function parseCookingTime(timeText) {
+    const text = String(timeText || '').toLowerCase();
+    const numMatch = parseFloat(text);
+    const unit = text.includes('hr') || text.includes('hour') ? 'hrs' : 'mins';
+    return {
+      number: isNaN(numMatch) ? '' : numMatch,
+      unit
+    };
+  }
+
+  // Remove pasted bullet symbols from the start of a line
+  function stripLeadingBullet(line) {
+    const bullets = ['•', '·', '▪', '▫', '◦', '‣', '⁃', '-', '*'];
+    let cleaned = line.trim();
+    while (cleaned.length > 0 && bullets.includes(cleaned[0])) {
+      cleaned = cleaned.slice(1).trim();
+    }
+    return cleaned;
+  }
+
+  // Add spaces after commas/periods and split bunched-up lines into separate items
+  function smartFormatLines(rawText, mode) {
+    let spacedText = '';
+
+    for (let i = 0; i < rawText.length; i++) {
+      const ch = rawText[i];
+      const prev = rawText[i - 1] || '';
+      const next = rawText[i + 1] || '';
+
+      spacedText += ch;
+
+      // Add a space after comma if missing (except inside numbers like 1,000)
+      if (ch === ',' && next !== ' ' && next !== '\n' && !(prev >= '0' && prev <= '9' && next >= '0' && next <= '9')) {
+        spacedText += ' ';
+      }
+
+      // Add a space after period if missing (except decimal numbers like 1.5)
+      if (ch === '.' && next !== ' ' && next !== '\n' && !(prev >= '0' && prev <= '9' && next >= '0' && next <= '9')) {
+        spacedText += ' ';
+      }
+    }
+
+    const initialLines = spacedText.split('\n');
+    const resultLines = [];
+
+    for (let i = 0; i < initialLines.length; i++) {
+      const line = stripLeadingBullet(initialLines[i]);
+      if (!line) continue;
+
+      if (mode === 'ingredients') {
+        // Split comma-separated ingredients when multiple items are bunched on one line
+        const commaParts = line.split(',');
+        if (commaParts.length >= 3) {
+          for (let j = 0; j < commaParts.length; j++) {
+            const part = stripLeadingBullet(commaParts[j]);
+            if (part) resultLines.push(part);
+          }
+        } else {
+          resultLines.push(line);
+        }
+      } else {
+        // Split sentence-separated cooking steps on periods (ignoring decimal numbers)
+        let currentStep = '';
+        for (let j = 0; j < line.length; j++) {
+          const ch = line[j];
+          const prev = line[j - 1] || '';
+          const next = line[j + 1] || '';
+          const isDecimal = ch === '.' && prev >= '0' && prev <= '9' && next >= '0' && next <= '9';
+
+          if (ch === '.' && !isDecimal) {
+            const cleanStep = stripLeadingBullet(currentStep);
+            if (cleanStep) resultLines.push(cleanStep + '.');
+            currentStep = '';
+          } else {
+            currentStep += ch;
+          }
+        }
+        const leftover = stripLeadingBullet(currentStep);
+        if (leftover) resultLines.push(leftover);
+      }
+    }
+
+    return resultLines;
+  }
+
+  // Clean & Split buttons so users can preview formatted lines right inside the box
+  if (cleanIngredientsBtn && ingredientsBox) {
+    cleanIngredientsBtn.addEventListener('click', () => {
+      const cleaned = smartFormatLines(ingredientsBox.value, 'ingredients');
+      ingredientsBox.value = cleaned.join('\n');
+    });
+  }
+
+  if (cleanStepsBtn && stepsBox) {
+    cleanStepsBtn.addEventListener('click', () => {
+      const cleaned = smartFormatLines(stepsBox.value, 'steps');
+      stepsBox.value = cleaned.join('\n');
+    });
+  }
 
   // Switch between "Upload Image" and "Paste Image Link" tabs
   tabButtons.forEach((btn) => {
@@ -173,12 +301,18 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('dishName').value = dishToEdit.name;
     categorySelect.value = dishToEdit.category || 'auto';
     document.getElementById('difficulty').value = dishToEdit.difficulty;
-    document.getElementById('cookTime').value = dishToEdit.time;
     document.getElementById('authorName').value = dishToEdit.author || '';
-    document.getElementById('ingredients').value = dishToEdit.ingredients.join('\n');
-    document.getElementById('instructions').value = dishToEdit.steps
+    ingredientsBox.value = dishToEdit.ingredients.join('\n');
+    stepsBox.value = dishToEdit.steps
       .map((s) => (typeof s === 'object' ? s.paragraphs.join(' ') : s))
       .join('\n');
+
+    const parsedTime = parseCookingTime(dishToEdit.time);
+    if (timeNumberInput) timeNumberInput.value = parsedTime.number;
+    selectedTimeUnit = parsedTime.unit;
+    unitButtons.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.unit === selectedTimeUnit);
+    });
 
     if (dishToEdit.image && dishToEdit.image !== DEFAULT_DISH_IMAGE) {
       if (dishToEdit.image.startsWith('data:image')) {
@@ -197,10 +331,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const name = document.getElementById('dishName').value.trim();
     const difficulty = document.getElementById('difficulty').value;
-    const time = document.getElementById('cookTime').value.trim();
+    const time = formatCookingTime(timeNumberInput ? timeNumberInput.value : '30', selectedTimeUnit);
     const author = document.getElementById('authorName').value.trim() || 'Community Chef';
 
-    // Pick uploaded image, pasted link, or fallback dbploperz/logo.png
     let finalImage = DEFAULT_DISH_IMAGE;
     if (activeImageTab === 'uploadPanel' && uploadedImageData) {
       finalImage = uploadedImageData;
@@ -208,17 +341,8 @@ document.addEventListener('DOMContentLoaded', () => {
       finalImage = urlInput.value.trim();
     }
 
-    const ingredients = document
-      .getElementById('ingredients')
-      .value.split('\n')
-      .map((item) => item.replace(/^[\s•·▪▫◦‣⁃\-*]+/, '').trim())
-      .filter((item) => item !== '');
-
-    const steps = document
-      .getElementById('instructions')
-      .value.split('\n')
-      .map((step) => step.trim())
-      .filter((step) => step !== '');
+    const ingredients = smartFormatLines(ingredientsBox.value, 'ingredients');
+    const steps = smartFormatLines(stepsBox.value, 'steps');
 
     const chosenCategory =
       categorySelect.value === 'auto'
