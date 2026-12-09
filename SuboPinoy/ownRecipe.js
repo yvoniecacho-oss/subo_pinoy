@@ -97,8 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const time = document.getElementById('cookTime').value.trim();
     const selectedCategory = categorySelect.value.toLowerCase();
     const author = document.getElementById('authorName').value.trim() || 'Community Chef';
-    const defaultImage =
-      'https://res.cloudinary.com/jerrick/image/upload/d_642250b563292b35f27461a7.png,f_jpg,fl_progressive,q_auto,w_1024/64805aa4ab39d1001d4bb832.jpg';
+    const defaultImage = 'dbploperz/logo.png';
 
     const ingredients = document
       .getElementById('ingredients')

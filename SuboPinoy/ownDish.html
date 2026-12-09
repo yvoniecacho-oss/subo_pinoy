@@ -84,6 +84,36 @@
                 <input type="text" id="authorName" placeholder="e.g. Kusinero Juan" />
               </div>
             </div>
+
+            <!-- Dish Photo Tabs (Upload or Paste HTTP Link) -->
+            <label>Dish Photo (Optional)</label>
+            <div class="image-picker-box">
+              <div class="image-tabs">
+                <button type="button" class="img-tab-btn active" data-tab="uploadPanel">Upload Image</button>
+                <button type="button" class="img-tab-btn" data-tab="linkPanel">Paste Image Link</button>
+              </div>
+
+              <div id="uploadPanel" class="img-tab-panel active">
+                <input type="file" id="dishImageFile" accept="image/*" />
+              </div>
+
+              <div id="linkPanel" class="img-tab-panel">
+                <input type="url" id="dishImageUrl" placeholder="https://example.com/my-dish.jpg" />
+              </div>
+
+              <div class="image-preview-wrap">
+                <img
+                  id="dishImagePreview"
+                  src="dbploperz/logo.png"
+                  alt="Dish preview"
+                  class="image-preview-thumb"
+                />
+                <div class="image-preview-info">
+                  <span id="imagePreviewLabel">Default photo: dbploperz/logo.png</span>
+                  <button type="button" id="clearImageBtn" class="clear-img-btn">Reset to Default</button>
+                </div>
+              </div>
+            </div>
           </div>
 
           <!-- Right Column -->
