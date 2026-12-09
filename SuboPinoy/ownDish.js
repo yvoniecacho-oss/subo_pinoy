@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const DEFAULT_DISH_IMAGE = 'dbloperz/logo.png';
+  const DEFAULT_DISH_IMAGE = 'dbloperz/subologo.png';
 
   const form = document.getElementById('newDishForm');
   const categorySelect = document.getElementById('category');
