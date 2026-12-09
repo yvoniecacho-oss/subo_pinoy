@@ -53,14 +53,49 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
-  // Remove pasted bullet symbols from the start of a line
-  function stripLeadingBullet(line) {
+  // Check if a character is a digit (0-9)
+  function isDigit(ch) {
+    return ch >= '0' && ch <= '9';
+  }
+
+  // Remove leading bullets or step numbers like "1.", "2)", "•", or "-"
+  function stripLeadingMarker(line) {
     const bullets = ['•', '·', '▪', '▫', '◦', '‣', '⁃', '-', '*'];
     let cleaned = line.trim();
-    while (cleaned.length > 0 && bullets.includes(cleaned[0])) {
-      cleaned = cleaned.slice(1).trim();
+
+    let changed = true;
+    while (changed && cleaned.length > 0) {
+      changed = false;
+
+      if (bullets.includes(cleaned[0])) {
+        cleaned = cleaned.slice(1).trim();
+        changed = true;
+        continue;
+      }
+
+      // Check for leading numbers followed by "." or ")" (e.g., "1. " or "12) ")
+      let numEnd = 0;
+      while (numEnd < cleaned.length && isDigit(cleaned[numEnd])) {
+        numEnd++;
+      }
+      if (numEnd > 0 && (cleaned[numEnd] === '.' || cleaned[numEnd] === ')')) {
+        cleaned = cleaned.slice(numEnd + 1).trim();
+        changed = true;
+      }
     }
+
     return cleaned;
+  }
+
+  // Check if a period belongs to a common cooking abbreviation (e.g., "tbsp.", "oz.", "min.")
+  function isAbbreviationDot(text, dotIndex) {
+    const abbrevs = ['tbsp', 'tsp', 'oz', 'lb', 'lbs', 'kg', 'ml', 'pt', 'qt', 'min', 'mins', 'hr', 'hrs', 'approx'];
+    let start = dotIndex - 1;
+    while (start >= 0 && /[a-zA-Z]/.test(text[start])) {
+      start--;
+    }
+    const wordBeforeDot = text.slice(start + 1, dotIndex).toLowerCase();
+    return abbrevs.includes(wordBeforeDot);
   }
 
   // Add spaces after commas/periods and split bunched-up lines into separate items
@@ -74,11 +109,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       spacedText += ch;
 
-      if (ch === ',' && next !== ' ' && next !== '\n' && !(prev >= '0' && prev <= '9' && next >= '0' && next <= '9')) {
+      if (ch === ',' && next !== ' ' && next !== '\n' && !(isDigit(prev) && isDigit(next))) {
         spacedText += ' ';
       }
 
-      if (ch === '.' && next !== ' ' && next !== '\n' && !(prev >= '0' && prev <= '9' && next >= '0' && next <= '9')) {
+      if (ch === '.' && next !== ' ' && next !== '\n' && !(isDigit(prev) && isDigit(next))) {
         spacedText += ' ';
       }
     }
@@ -87,36 +122,61 @@ document.addEventListener('DOMContentLoaded', () => {
     const resultLines = [];
 
     for (let i = 0; i < initialLines.length; i++) {
-      const line = stripLeadingBullet(initialLines[i]);
-      if (!line) continue;
+      const rawLine = initialLines[i].trim();
+      if (!rawLine) continue;
 
       if (mode === 'ingredients') {
-        const commaParts = line.split(',');
+        const cleanedLine = stripLeadingMarker(rawLine);
+        const commaParts = cleanedLine.split(',');
         if (commaParts.length >= 3) {
           for (let j = 0; j < commaParts.length; j++) {
-            const part = stripLeadingBullet(commaParts[j]);
+            const part = stripLeadingMarker(commaParts[j]);
             if (part) resultLines.push(part);
           }
-        } else {
-          resultLines.push(line);
+        } else if (cleanedLine) {
+          resultLines.push(cleanedLine);
         }
       } else {
         let currentStep = '';
-        for (let j = 0; j < line.length; j++) {
-          const ch = line[j];
-          const prev = line[j - 1] || '';
-          const next = line[j + 1] || '';
-          const isDecimal = ch === '.' && prev >= '0' && prev <= '9' && next >= '0' && next <= '9';
 
-          if (ch === '.' && !isDecimal) {
-            const cleanStep = stripLeadingBullet(currentStep);
+        for (let j = 0; j < rawLine.length; j++) {
+          const ch = rawLine[j];
+          const prev = rawLine[j - 1] || '';
+          const next = rawLine[j + 1] || '';
+
+          // Detect inline numbered item starting mid-line (e.g., "...until tender 2. Add vinegar")
+          if (isDigit(ch) && (j === 0 || prev === ' ')) {
+            let k = j;
+            while (k < rawLine.length && isDigit(rawLine[k])) {
+              k++;
+            }
+            const hasMarkerPunct = rawLine[k] === '.' || rawLine[k] === ')';
+            const afterMarker = rawLine[k + 1] || '';
+            const existingClean = stripLeadingMarker(currentStep);
+
+            if (hasMarkerPunct && (afterMarker === ' ' || /[a-zA-Z]/.test(afterMarker))) {
+              if (existingClean.length > 0) {
+                resultLines.push(existingClean);
+                currentStep = '';
+              }
+              j = k;
+              continue;
+            }
+          }
+
+          const isDecimal = ch === '.' && isDigit(prev) && isDigit(next);
+          const isAbbrev = ch === '.' && isAbbreviationDot(rawLine, j);
+
+          if (ch === '.' && !isDecimal && !isAbbrev) {
+            const cleanStep = stripLeadingMarker(currentStep);
             if (cleanStep) resultLines.push(cleanStep + '.');
             currentStep = '';
           } else {
             currentStep += ch;
           }
         }
-        const leftover = stripLeadingBullet(currentStep);
+
+        const leftover = stripLeadingMarker(currentStep);
         if (leftover) resultLines.push(leftover);
       }
     }
