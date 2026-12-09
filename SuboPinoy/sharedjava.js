@@ -6,7 +6,7 @@ const RECIPES_DATA = {
     time: '45 mins',
     category: 'chicken',
     author: 'Subo Pinoy Original',
-    image: 'https://panlasangpinoy.com/wp-content/uploads/2018/11/Filipino-Chicken-Adobo-Recipe.jpg',
+    image: 'https://i.pinimg.com/1200x/31/e7/69/31e7699f71f018f8a88230a8d4cfc356.jpg',
     ingredients: [
       '1 kg chicken thighs and drumsticks',
       '1 head garlic, crushed',
@@ -49,7 +49,7 @@ const RECIPES_DATA = {
     time: '1 hr',
     category: 'soup',
     author: 'Subo Pinoy Original',
-    image: 'https://panlasangpinoy.com/wp-content/uploads/2022/09/sinigang-na-baboy-recipe.jpg',
+    image: 'https://i.pinimg.com/1200x/e3/d4/a5/e3d4a5bb5af5bc77027c8dea51ab215e.jpg',
     ingredients: [
       '1 kg pork belly or pork ribs, cut into serving pieces',
       '1 pack tamarind soup base (sinigang mix)',
@@ -94,7 +94,7 @@ const RECIPES_DATA = {
     time: '2 hrs',
     category: 'beef',
     author: 'Subo Pinoy Original',
-    image: 'https://panlasangpinoy.com/wp-content/uploads/2019/03/Beef-Caldereta-Recipe.jpg',
+    image: 'https://i.pinimg.com/1200x/1f/cb/45/1fcb45550425b6fc1ffe5a03477c408e.jpg',
     ingredients: [
       '1 kg beef chuck, cubed',
       '1 cup tomato sauce',
@@ -140,7 +140,7 @@ const RECIPES_DATA = {
     time: '30 mins',
     category: 'appetizer',
     author: 'Subo Pinoy Original',
-    image: 'https://panlasangpinoy.com/wp-content/uploads/2019/03/Lumpiang-Shanghai-Recipe.jpg',
+    image: 'https://i.pinimg.com/736x/54/a1/0f/54a10fe2aea202dcff13ee067ef4e126.jpg',
     ingredients: [
       '500 g ground pork',
       '1 medium carrot, finely minced',
