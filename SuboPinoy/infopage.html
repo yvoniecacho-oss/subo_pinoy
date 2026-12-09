@@ -44,7 +44,7 @@
       />
     </div>
 
-    <!-- Reusable Recipe Card -->
+    <!-- Recipe Details Card -->
     <section class="recipe-card">
       <div class="card-top-grid">
         <div class="photo-column">
@@ -62,7 +62,7 @@
             <button type="button" class="heart-btn" id="favBtn" aria-label="Favorite recipe">♡</button>
           </div>
 
-          <!-- Meta Badges, Reviews & Scrollable Recipe Versions -->
+          <!-- Meta Info, Rating Summary & Recipe Versions -->
           <div class="meta-reviews-grid">
             <div class="meta-list">
               <p class="meta-item"><span class="meta-icon">🍲</span> Easy</p>
@@ -74,21 +74,22 @@
 
             <div class="reviews-box">
               <p class="reviews-label">Reviews</p>
-              <div class="stars" aria-label="No ratings yet">☆☆☆☆☆</div>
+              <div class="stars" aria-label="No ratings yet">
+                ☆☆☆☆☆
+              </div>
               <div class="rating-row">
                 <span><span class="review-count">No reviews yet</span></span>
                 <button type="button" class="add-review-link" id="addReviewBtn">Add own review</button>
               </div>
             </div>
 
-            <!-- Scrollable Community Recipe Variations -->
             <div class="community-versions">
               <p class="versions-label">Recipe Versions</p>
               <div id="versionChoicesList" class="version-choices-scroll"></div>
             </div>
           </div>
 
-          <!-- Ingredients Box -->
+          <!-- Ingredients List -->
           <div class="ingredients-panel">
             <h3>Ingredients</h3>
             <ul class="ingredients-list"></ul>
@@ -96,26 +97,13 @@
         </div>
       </div>
 
-      <!-- Bottom Full-Width Procedure Section -->
+      <!-- Cooking Steps -->
       <div class="recipe-steps-section">
         <h3>Recipe</h3>
         <div class="steps-grid"></div>
       </div>
 
-      <!-- TURNED TO COMMENT BY DAVID: Duplicate reviews-box below Recipe removed because it replaced #commentsSection and broke Post Review.
-      <div class="reviews-box">
-        <p class="reviews-label">Reviews</p>
-        <div class="stars" aria-label="No ratings yet">
-          ☆☆☆☆☆
-        </div>
-        <div class="rating-row">
-          <span><span class="review-count">No reviews yet</span></span>
-          <button type="button" class="add-review-link" id="addReviewBtn">Add own review</button>
-        </div>
-      </div>
-      -->
-
-      <!-- Guest Reviews & Comments Section -->
+      <!-- Guest Reviews & Comments -->
       <div class="comments-section" id="commentsSection">
         <h3>Reviews & Comments</h3>
         <form id="commentForm" class="comment-form">
@@ -139,10 +127,9 @@
     </section>
   </main>
 
-<script src="sharedjava.js"></script>
-<script src="infopage.js"></script>
-<script src="search_page.js"></script>
-<script src="navigation/navigation.js"></script>
-</body>
+  <script src="sharedjava.js"></script>
+  <script src="infopage.js"></script>
+  <script src="search_page.js"></script>
+  <script src="navigation/navigation.js"></script>
 </body>
 </html>

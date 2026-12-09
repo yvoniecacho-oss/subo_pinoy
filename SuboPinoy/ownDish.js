@@ -1,76 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('newDishForm');
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    const name = document.getElementById('dishName').value.trim();
-    const difficulty = document.getElementById('difficulty').value;
-    const time = document.getElementById('cookTime').value.trim();
-    const category = document.getElementById('category').value;
-    const author = document.getElementById('authorName').value.trim() || 'Community Chef';
-
-    // Default Filipino platter photo since Photo URL input was removed
-    const defaultImage =
-      'dbloperz/logo.png';
-
-    const ingredients = document
-      .getElementById('ingredients')
-      .value.split('\n')
-      .map((item) => item.trim())
-      .filter((item) => item !== '');
-
-    const steps = document
-      .getElementById('instructions')
-      .value.split('\n')
-      .map((step) => step.trim())
-      .filter((step) => step !== '');
-
-    const newDish = {
-      id: `dish-${Date.now()}`,
-      name,
-      difficulty,
-      time,
-      category,
-      author,
-      image: defaultImage,
-      ingredients,
-      steps: steps.map((text, idx) => ({
-        title: `Step ${idx + 1}`,
-        paragraphs: [text]
-      }))
-    };
-
-    const savedDishes = JSON.parse(localStorage.getItem('suboCustomDishes')) || [];
-    savedDishes.unshift(newDish);
-    localStorage.setItem('suboCustomDishes', JSON.stringify(savedDishes));
-
-    alert(`"${name}" has been published to Subo Pinoy!`);
-    window.location.href = 'homepage.html';
-  });
-});
-
-// =========================================================================
-// Optional Auto-Classify + Bullet Cleanup + Edit Dish Mode
-// below existing ownDish.js code without modifying original lines.
-// =========================================================================
-document.addEventListener('DOMContentLoaded', () => {
-  const form = document.getElementById('newDishForm');
   const categorySelect = document.getElementById('category');
   const params = new URLSearchParams(window.location.search);
   const editDishId = params.get('edit');
   if (!form || !categorySelect) return;
 
-  // 1. Add "Auto-Detect" as the default first option so category selection is optional
-  if (!categorySelect.querySelector('option[value="auto"]')) {
-    const autoOpt = document.createElement('option');
-    autoOpt.value = 'auto';
-    autoOpt.textContent = 'Auto-Detect from Dish Name & Ingredients (Optional)';
-    categorySelect.insertBefore(autoOpt, categorySelect.firstChild);
-    categorySelect.value = 'auto';
-  }
+  const savedDishes = JSON.parse(localStorage.getItem('suboCustomDishes')) || [];
+  const dishToEdit = editDishId ? savedDishes.find((d) => d.id === editDishId) : null;
 
-  // 2. Simple if / else if classifier checking dish title and ingredients
+  // Classify dish title and ingredients when category is left on "auto"
   function autoClassifyDish(dishName, ingredientsText) {
     const title = dishName.toLowerCase();
     const ing = ingredientsText.toLowerCase();
@@ -112,99 +50,69 @@ document.addEventListener('DOMContentLoaded', () => {
       title.includes('batchoy')
     ) {
       return 'soup';
-    } else if (
-      title.includes('appetizer') ||
-      title.includes('lumpia') ||
-      title.includes('pulutan') ||
-      title.includes('chicharon') ||
-      title.includes('ukoy') ||
-      title.includes('halo-halo')
-    ) {
-      return 'appetizer';
     }
 
     return 'appetizer';
   }
 
-  // 3. Capture-phase listener cleans pasted bullets and resolves "auto" category before saving
-  form.addEventListener(
-    'submit',
-    () => {
-      const ingBox = document.getElementById('ingredients');
-      if (ingBox) {
-        ingBox.value = ingBox.value
-          .split('\n')
-          .map((line) => line.replace(/^[\s•·▪▫◦‣⁃\-*]+/, '').trim())
-          .filter((line) => line !== '')
-          .join('\n');
-      }
+  // Pre-fill form fields when editing an existing custom dish
+  if (dishToEdit) {
+    const heading = document.querySelector('.form-header h2');
+    const subtitle = document.querySelector('.form-header .subtitle');
+    const submitBtn = document.querySelector('.submit-btn');
+    const backBtn = document.querySelector('.back-btn');
+    const cancelBtn = document.querySelector('.cancel-btn');
 
-      if (categorySelect.value === 'auto') {
-        const dishName = document.getElementById('dishName').value.trim();
-        const ingredientsText = ingBox ? ingBox.value : '';
-        categorySelect.value = autoClassifyDish(dishName, ingredientsText);
-      }
-    },
-    true
-  );
+    if (heading) heading.textContent = 'Edit Pinoy Dish';
+    if (subtitle) subtitle.textContent = 'Update the details of your published dish.';
+    if (submitBtn) submitBtn.textContent = 'Save Dish Changes';
+    if (backBtn) backBtn.href = `infopage.html?id=${encodeURIComponent(editDishId)}`;
+    if (cancelBtn) cancelBtn.href = `infopage.html?id=${encodeURIComponent(editDishId)}`;
 
-  // 4. Edit Dish mode when ?edit=<dishId> is present in the URL
-  if (!editDishId) return;
+    document.getElementById('dishName').value = dishToEdit.name;
+    categorySelect.value = dishToEdit.category || 'auto';
+    document.getElementById('difficulty').value = dishToEdit.difficulty;
+    document.getElementById('cookTime').value = dishToEdit.time;
+    document.getElementById('authorName').value = dishToEdit.author || '';
+    document.getElementById('ingredients').value = dishToEdit.ingredients.join('\n');
+    document.getElementById('instructions').value = dishToEdit.steps
+      .map((s) => (typeof s === 'object' ? s.paragraphs.join(' ') : s))
+      .join('\n');
+  }
 
-  const savedDishes = JSON.parse(localStorage.getItem('suboCustomDishes')) || [];
-  const dishToEdit = savedDishes.find((d) => d.id === editDishId);
-  if (!dishToEdit) return;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
 
-  const heading = document.querySelector('.form-header h2');
-  const subtitle = document.querySelector('.form-header .subtitle');
-  const submitBtn = document.querySelector('.submit-btn');
-  const backBtn = document.querySelector('.back-btn');
-  const cancelBtn = document.querySelector('.cancel-btn');
+    const name = document.getElementById('dishName').value.trim();
+    const difficulty = document.getElementById('difficulty').value;
+    const time = document.getElementById('cookTime').value.trim();
+    const author = document.getElementById('authorName').value.trim() || 'Community Chef';
+    const defaultImage =
+      'https://res.cloudinary.com/jerrick/image/upload/d_642250b563292b35f27461a7.png,f_jpg,fl_progressive,q_auto,w_1024/64805aa4ab39d1001d4bb832.jpg';
 
-  if (heading) heading.textContent = 'Edit Pinoy Dish';
-  if (subtitle) subtitle.textContent = 'Update the details of your published dish.';
-  if (submitBtn) submitBtn.textContent = 'Save Dish Changes';
-  if (backBtn) backBtn.href = `infopage.html?id=${encodeURIComponent(editDishId)}`;
-  if (cancelBtn) cancelBtn.href = `infopage.html?id=${encodeURIComponent(editDishId)}`;
+    const ingredients = document
+      .getElementById('ingredients')
+      .value.split('\n')
+      .map((item) => item.replace(/^[\s•·▪▫◦‣⁃\-*]+/, '').trim())
+      .filter((item) => item !== '');
 
-  document.getElementById('dishName').value = dishToEdit.name;
-  categorySelect.value = dishToEdit.category || 'auto';
-  document.getElementById('difficulty').value = dishToEdit.difficulty;
-  document.getElementById('cookTime').value = dishToEdit.time;
-  document.getElementById('authorName').value = dishToEdit.author || '';
-  document.getElementById('ingredients').value = dishToEdit.ingredients.join('\n');
-  document.getElementById('instructions').value = dishToEdit.steps
-    .map((s) => (typeof s === 'object' ? s.paragraphs.join(' ') : s))
-    .join('\n');
+    const steps = document
+      .getElementById('instructions')
+      .value.split('\n')
+      .map((step) => step.trim())
+      .filter((step) => step !== '');
 
-  form.addEventListener(
-    'submit',
-    (e) => {
-      e.preventDefault();
-      e.stopImmediatePropagation();
+    const chosenCategory =
+      categorySelect.value === 'auto'
+        ? autoClassifyDish(name, ingredients.join(' '))
+        : categorySelect.value;
 
-      const name = document.getElementById('dishName').value.trim();
-      const difficulty = document.getElementById('difficulty').value;
-      const time = document.getElementById('cookTime').value.trim();
-      const author = document.getElementById('authorName').value.trim() || 'Community Chef';
+    const formattedSteps = steps.map((text, idx) => ({
+      title: `Step ${idx + 1}`,
+      paragraphs: [text]
+    }));
 
-      const ingredients = document
-        .getElementById('ingredients')
-        .value.split('\n')
-        .map((item) => item.replace(/^[\s•·▪▫◦‣⁃\-*]+/, '').trim())
-        .filter((item) => item !== '');
-
-      const steps = document
-        .getElementById('instructions')
-        .value.split('\n')
-        .map((step) => step.trim())
-        .filter((step) => step !== '');
-
-      const chosenCategory =
-        categorySelect.value === 'auto'
-          ? autoClassifyDish(name, ingredients.join(' '))
-          : categorySelect.value;
-
+    if (dishToEdit) {
       const index = savedDishes.findIndex((d) => d.id === editDishId);
       if (index !== -1) {
         savedDishes[index] = {
@@ -215,17 +123,31 @@ document.addEventListener('DOMContentLoaded', () => {
           category: chosenCategory,
           author,
           ingredients,
-          steps: steps.map((text, idx) => ({
-            title: `Step ${idx + 1}`,
-            paragraphs: [text]
-          }))
+          steps: formattedSteps
         };
         localStorage.setItem('suboCustomDishes', JSON.stringify(savedDishes));
       }
 
       alert(`"${name}" has been updated!`);
       window.location.href = `infopage.html?id=${encodeURIComponent(editDishId)}`;
-    },
-    true
-  );
+    } else {
+      const newDish = {
+        id: `dish-${Date.now()}`,
+        name,
+        difficulty,
+        time,
+        category: chosenCategory,
+        author,
+        image: defaultImage,
+        ingredients,
+        steps: formattedSteps
+      };
+
+      savedDishes.unshift(newDish);
+      localStorage.setItem('suboCustomDishes', JSON.stringify(savedDishes));
+
+      alert(`"${name}" has been published to Subo Pinoy!`);
+      window.location.href = 'homepage.html';
+    }
+  });
 });

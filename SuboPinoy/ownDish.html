@@ -10,7 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Modak&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="ownDish.css" />
-  <!-- ADDED BY DAVID: Styles for universal search bar and top-right pot navigation -->
   <link rel="stylesheet" href="search_page.css" />
   <link rel="stylesheet" href="navigation/navigation.css" />
 </head>
@@ -20,7 +19,7 @@
   <header class="header-banner">
     <div class="banner-crop">
       <img
-        src="dbloperz/logo.png"
+        src="https://res.cloudinary.com/jerrick/image/upload/d_642250b563292b35f27461a7.png,f_jpg,fl_progressive,q_auto,w_1024/64805aa4ab39d1001d4bb832.jpg"
         alt="Filipino dishes"
         class="banner-img"
       />
@@ -70,7 +69,8 @@
             <div class="two-col">
               <div>
                 <label for="category">Category</label>
-                <select id="category" required>
+                <select id="category">
+                  <option value="auto">Auto-Detect from Dish Name & Ingredients (Optional)</option>
                   <option value="chicken">Chicken</option>
                   <option value="pork">Pork</option>
                   <option value="beef">Beef</option>
@@ -122,7 +122,6 @@ Add coconut cream and chilies, simmering until the sauce thickens."
   </main>
 
   <script src="sharedjava.js"></script>
-  <!-- ownDish.js was missing so Publish Dish did not save -->
   <script src="ownDish.js"></script>
   <script src="search_page.js"></script>
   <script src="navigation/navigation.js"></script>

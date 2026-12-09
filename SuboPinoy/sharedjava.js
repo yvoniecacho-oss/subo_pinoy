@@ -6,7 +6,7 @@ const RECIPES_DATA = {
     time: '45 mins',
     category: 'chicken',
     author: 'Subo Pinoy Original',
-    image: 'https://panlasangpinoy.com/wp-content/uploads/2018/11/Filipino-Chicken-Adobo-Recipe.jpg',
+    image: 'https://www.recipetineats.com/tachyon/2015/02/Filipino-Chicken-Adobo_6.jpg',
     ingredients: [
       '1 kg chicken thighs and drumsticks',
       '1 head garlic, crushed',
