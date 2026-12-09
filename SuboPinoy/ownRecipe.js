@@ -285,7 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const time = formatCookingTime(timeNumberInput ? timeNumberInput.value : '30', selectedTimeUnit);
     const selectedCategory = categorySelect.value.toLowerCase();
     const author = document.getElementById('authorName').value.trim() || 'Community Chef';
-    const defaultImage = 'dbloperz/logo.png';
+    const defaultImage = 'dbloperz/subologo.png';
 
     const ingredients = smartFormatLines(ingredientsBox.value, 'ingredients');
     const steps = smartFormatLines(stepsBox.value, 'steps');
